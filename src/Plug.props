@@ -1,0 +1,19 @@
+<!-- Copyright (c) 2026 Ioannis Brant-Ioannidis -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project>
+  <!-- Every plug imports this. scripts/publish.sh (PlugsAot=true) builds it as one native file; the runtime patch is pinned. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlugsAot)' == 'true'">
+    <PublishAot>true</PublishAot>
+    <PlugsRuntimePatch Condition="'$(PlugsRuntimePatch)' == ''">10.0.15</PlugsRuntimePatch>
+    <RuntimeFrameworkVersion>$(PlugsRuntimePatch)</RuntimeFrameworkVersion>
+    <StripSymbols>true</StripSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PlugsAot)' == 'true'">
+    <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="$(PlugsRuntimePatch)" />
+  </ItemGroup>
+</Project>

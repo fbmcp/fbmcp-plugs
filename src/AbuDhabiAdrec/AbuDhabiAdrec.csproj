@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Ioannis Brant-Ioannidis -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Plug.props" />
+  <PropertyGroup>
+    <AssemblyName>abudhabi-adrec</AssemblyName>
+    <RootNamespace>Fbmcp.Plugs.AbuDhabiAdrec</RootNamespace>
+    <Description>Abu Dhabi Real Estate Centre data.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fbmcp.Plugs.Sdk/Fbmcp.Plugs.Sdk.csproj" />
+  </ItemGroup>
+</Project>

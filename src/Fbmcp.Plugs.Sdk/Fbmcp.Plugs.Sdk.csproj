@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Ioannis Brant-Ioannidis -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>What every plug shares: the protocol with fbmcp-w, polite HTTP, CSV and change detection by day.</Description>
+  </PropertyGroup>
+</Project>

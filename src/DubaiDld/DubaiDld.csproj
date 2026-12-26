@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Ioannis Brant-Ioannidis -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Plug.props" />
+  <PropertyGroup>
+    <AssemblyName>dubai-dld</AssemblyName>
+    <RootNamespace>Fbmcp.Plugs.DubaiDld</RootNamespace>
+    <Description>Dubai Land Department open data.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fbmcp.Plugs.Sdk/Fbmcp.Plugs.Sdk.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AbuDhabiAdrec/AbuDhabiAdrec.csproj" />
+    <Project Path="src/AgencyListings/AgencyListings.csproj" />
+    <Project Path="src/DubaiDld/DubaiDld.csproj" />
+    <Project Path="src/Fbmcp.Plugs.Sdk/Fbmcp.Plugs.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fbmcp.Plugs.Tests/Fbmcp.Plugs.Tests.csproj" />
+  </Folder>
+</Solution>

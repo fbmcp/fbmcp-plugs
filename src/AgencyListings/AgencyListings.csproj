@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Ioannis Brant-Ioannidis -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Plug.props" />
+  <PropertyGroup>
+    <AssemblyName>agency-listings</AssemblyName>
+    <RootNamespace>Fbmcp.Plugs.AgencyListings</RootNamespace>
+    <Description>Asking prices on estate agency websites.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fbmcp.Plugs.Sdk/Fbmcp.Plugs.Sdk.csproj" />
+  </ItemGroup>
+</Project>
