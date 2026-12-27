@@ -13,6 +13,7 @@ Mandatory instructions for coding and documentation agents working in `fbmcp-plu
    - Put each implemented feature or plug in its own file under `docs/features/<feature>.md`.
 4. **Keep `index.md` synchronized.** Whenever you add, rename, or remove any Markdown document in the repository, update `index.md` in the same change so every document has a relative link and a one-sentence description.
 5. **Write plain, technical prose.** Keep explanations direct, specific, and grounded in code. Do not use rhetorical padding or marketing phrasing (for example: "not only ... but also ...", "seamlessly", "leverages", "empowers").
+6. **No documents in code comments.** Never name, link to, or cite a documentation file (`*.md`) in a code comment, docstring, or configuration-file comment. Write the reason in the comment itself. When you edit a comment that names one, remove the reference. Files the program reads or packages at run time are not documentation files.
 
 ## Repository Layout
 

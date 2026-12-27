@@ -13,7 +13,7 @@ using Fbmcp.Plugs.Sdk;
 namespace Fbmcp.Plugs.DubaiDld;
 
 /// <summary>
-/// The Dubai Land Department's open data on data.dubai (docs/plugs/dubai-dld.md). Every publication holds the whole
+/// The Dubai Land Department's open data on data.dubai. Every publication holds the whole
 /// history, in files of random order. The plug downloads one publication, sorts it by day on disk, and hands over the
 /// days that changed, oldest first, in runs of a limited size.
 /// </summary>

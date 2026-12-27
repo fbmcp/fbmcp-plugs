@@ -10,7 +10,7 @@ using Fbmcp.Plugs.Sdk;
 namespace Fbmcp.Plugs.AbuDhabiAdrec;
 
 /// <summary>
-/// The market data of the Abu Dhabi Real Estate Centre (docs/plugs/abudhabi-adrec.md): every sale since 2019, and
+/// The market data of the Abu Dhabi Real Estate Centre: every sale since 2019, and
 /// average rents by district and quarter. Both come as one whole answer, and only changed days are handed over.
 /// The service wants a client key, which the operator gives as the setting clientKey.
 /// </summary>

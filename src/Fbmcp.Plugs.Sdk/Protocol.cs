@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace Fbmcp.Plugs.Sdk;
 
-/// <summary>What fbmcp-w writes to the plug's standard input (docs/protocol.md).</summary>
+/// <summary>What fbmcp-w writes to the plug's standard input.</summary>
 public sealed record PlugRequest
 {
     public int Protocol { get; init; }

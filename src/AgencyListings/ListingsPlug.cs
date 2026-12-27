@@ -23,7 +23,7 @@ public sealed record ListingsCursor
 internal sealed partial class ListingsJson : JsonSerializerContext;
 
 /// <summary>
-/// Asking prices on one agency's website (docs/plugs/agency-listings.md): one row per listing that is online, at most once a day.
+/// Asking prices on one agency's website: one row per listing that is online, at most once a day.
 /// It reads the site's map and then each listing's page, slowly. Pages already read today are kept, so a restart goes on.
 /// </summary>
 public sealed class ListingsPlug(PlugRequest request, PlugHttp http, TimeProvider clock)
