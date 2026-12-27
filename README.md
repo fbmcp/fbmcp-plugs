@@ -37,6 +37,14 @@ scripts/publish.sh
 scripts/publish.sh /tmp/out-plugs
 ```
 
+## Format and Lint
+
+```bash
+scripts/lint.sh                        # check every source file (needs uv)
+scripts/lint.sh --fix                  # fix what the tools can fix
+git config core.hooksPath .githooks    # once per clone: run the check before every commit
+```
+
 ## Documentation
 
 See [index.md](./index.md) for the complete documentation map, including internal architecture, `fbmcp-suite` integration, and per-feature references.

@@ -95,3 +95,11 @@ The test suite uses xUnit (`2.9.3`) and tests all plugs and SDK components in-pr
 - `DubaiTests.cs`: Multi-part publication download, chunked `more` handoff, cached reuse, state cleanup, expired 403 link refresh, column/size/part-sequence validation, HTTP error handling.
 - `AdrecTests.cs`: OAuth token exchange, sales export count validation, `copy` numbering, rent JSON parsing, missing/invalid `clientKey` handling.
 - `AgencyTests.cs`: Daily deduplication, timezone day boundary, resumable crawl after HTTP 403, changed-site failure detection, `HomeWords` normalization, `GreekNumber` parsing, and HTML parsing tests for all 8 agency adapters.
+
+## Releases
+
+Pushing a tag `vX.Y.Z` starts `.github/workflows/release.yml`; branch pushes and pull requests start nothing.
+
+1. `version` fails unless the tag equals the version in `Directory.Build.props`.
+2. `ci` (`.github/workflows/ci.yml`) runs the tests and `scripts/publish.sh` on one Linux x64 and one Linux arm64 runner, because NativeAOT cannot build for another processor. Each runner packages the three programs with `LICENSE` and `README.md` as `fbmcp-plugs-X.Y.Z-<platform>.tar.gz` (`linux-x64`, `linux-arm64`).
+3. `publish` checks the package names, writes `fbmcp-plugs-X.Y.Z-SHA256SUMS.txt`, and creates the GitHub release with every package.

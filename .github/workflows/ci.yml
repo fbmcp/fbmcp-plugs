@@ -1,0 +1,64 @@
+# Copyright (c) 2026 Ioannis Brant-Ioannidis
+# SPDX-License-Identifier: MIT
+
+# Tests the plugs and packages them for Linux x64 and arm64 (uploaded as dist-<platform> artifacts). NativeAOT
+# cannot build for another processor, so each platform has its own runner.
+#
+# It runs only as the ci stage of release.yml, when a vX.Y.Z tag is pushed. Nothing else starts it.
+name: ci
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: The release version (X.Y.Z), used in the package names.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: scripts/lint.sh
+
+  linux:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x64
+          - os: ubuntu-24.04-arm
+            platform: linux-arm64
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install what NativeAOT links with
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet test fbmcp-plugs.slnx -c Release
+      - name: Package
+        run: |
+          name="fbmcp-plugs-${{ inputs.version }}-${{ matrix.platform }}"
+          scripts/publish.sh "$PWD/out/$name"
+          for plug in dubai-dld abudhabi-adrec agency-listings; do
+            test -x "out/$name/$plug"
+          done
+          cp LICENSE README.md "out/$name/"
+          mkdir -p dist
+          tar -C out -czf "dist/$name.tar.gz" "$name"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error

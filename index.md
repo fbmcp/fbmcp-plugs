@@ -9,7 +9,7 @@ Map of all documentation files in `fbmcp-plugs`.
 
 ## Architecture
 
-- [docs/architecture.md](./docs/architecture.md) — Internal codebase architecture covering the solution layout, `Fbmcp.Plugs.Sdk`, NativeAOT publishing, plug structure, and test harness.
+- [docs/architecture.md](./docs/architecture.md) — Internal codebase architecture covering the solution layout, `Fbmcp.Plugs.Sdk`, NativeAOT publishing, plug structure, test harness, and releases.
 - [docs/system-architecture.md](./docs/system-architecture.md) — How `fbmcp-plugs` builds into the `fbmcp-w` container image, activates via `plugs.json` and `FBMCP_PLUGS`, executes under `fbmcp-w`, and feeds records into `fbmcp-c` and `daph`.
 
 ## Features
