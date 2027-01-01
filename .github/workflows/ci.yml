@@ -18,16 +18,22 @@ on:
 permissions:
   contents: read
 
+env:
+  VERSION: ${{ inputs.version }}
+
 jobs:
   lint:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           global-json-file: global.json
       - run: scripts/lint.sh
+
+  security:
+    uses: ./.github/workflows/security.yml
 
   linux:
     runs-on: ${{ matrix.os }}
@@ -40,16 +46,16 @@ jobs:
           - os: ubuntu-24.04-arm
             platform: linux-arm64
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Install what NativeAOT links with
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           global-json-file: global.json
       - run: dotnet test fbmcp-plugs.slnx -c Release
       - name: Package
         run: |
-          name="fbmcp-plugs-${{ inputs.version }}-${{ matrix.platform }}"
+          name="fbmcp-plugs-$VERSION-${{ matrix.platform }}"
           scripts/publish.sh "$PWD/out/$name"
           for plug in dubai-dld abudhabi-adrec agency-listings; do
             test -x "out/$name/$plug"
@@ -57,7 +63,7 @@ jobs:
           cp LICENSE README.md "out/$name/"
           mkdir -p dist
           tar -C out -czf "dist/$name.tar.gz" "$name"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: dist-${{ matrix.platform }}
           path: dist/*
